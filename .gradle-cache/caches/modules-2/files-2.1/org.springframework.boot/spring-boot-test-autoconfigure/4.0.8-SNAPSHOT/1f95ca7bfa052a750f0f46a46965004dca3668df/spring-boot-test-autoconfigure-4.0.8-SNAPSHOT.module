@@ -1,0 +1,118 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "org.springframework.boot",
+    "module": "spring-boot-test-autoconfigure",
+    "version": "4.0.8-SNAPSHOT",
+    "attributes": {
+      "org.gradle.status": "integration"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.5.0"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 17,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "org.springframework.boot",
+          "module": "spring-boot-test",
+          "version": {
+            "requires": "4.0.8-SNAPSHOT"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "spring-boot-test-autoconfigure-4.0.8-SNAPSHOT.jar",
+          "url": "spring-boot-test-autoconfigure-4.0.8-SNAPSHOT.jar",
+          "size": 27894,
+          "sha512": "f96ed9fa1c39855fca809519803cc5e2d69841a5a4ed7acaa6820197fed3f1468e2352193247c1052b96aa0b5af12f051bb3a16edbbc1da15aebec2ba77fb6e4",
+          "sha256": "6eef753671a8584ffb10e871824fbaec072d99890b226e70e9ba23604ea93841",
+          "sha1": "a76cc27b29f5a546706ca0498603d1fe0d7f69b1",
+          "md5": "c9f8a27dee29ce98507604380791efff"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 17,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "org.springframework.boot",
+          "module": "spring-boot-test",
+          "version": {
+            "requires": "4.0.8-SNAPSHOT"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "spring-boot-test-autoconfigure-4.0.8-SNAPSHOT.jar",
+          "url": "spring-boot-test-autoconfigure-4.0.8-SNAPSHOT.jar",
+          "size": 27894,
+          "sha512": "f96ed9fa1c39855fca809519803cc5e2d69841a5a4ed7acaa6820197fed3f1468e2352193247c1052b96aa0b5af12f051bb3a16edbbc1da15aebec2ba77fb6e4",
+          "sha256": "6eef753671a8584ffb10e871824fbaec072d99890b226e70e9ba23604ea93841",
+          "sha1": "a76cc27b29f5a546706ca0498603d1fe0d7f69b1",
+          "md5": "c9f8a27dee29ce98507604380791efff"
+        }
+      ]
+    },
+    {
+      "name": "javadocElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "javadoc",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "spring-boot-test-autoconfigure-4.0.8-SNAPSHOT-javadoc.jar",
+          "url": "spring-boot-test-autoconfigure-4.0.8-SNAPSHOT-javadoc.jar",
+          "size": 142069,
+          "sha512": "c750935cc214ecffa87fd97e764c14fa9f8f9738e4e55fc96da42a9f21e5e9d87fc55ccdc1699acc73e29bb4f39f53c8aa7f8e00dbd5666080e2cd01a8a006d5",
+          "sha256": "e81d8aa963f9b58c519d1f76b268618d4c4272208dbeee8a433dc764199e19a8",
+          "sha1": "f07b8fc064f963ed4024d9cd1c64e3d1fe430319",
+          "md5": "71e27da3913be871fa72f1be9bd2922b"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "spring-boot-test-autoconfigure-4.0.8-SNAPSHOT-sources.jar",
+          "url": "spring-boot-test-autoconfigure-4.0.8-SNAPSHOT-sources.jar",
+          "size": 25272,
+          "sha512": "7007e445ef25492bdab59e26a22669857663e79ce3160d92598a761c713f51d213ada0a6b6cea32cf1d7724c1addd8655797e4938afeb550aef811f8dd499a81",
+          "sha256": "1faa14d9cda2715d8a4cc42a59fe3289176939beeafa67a5a332736a0540d3c1",
+          "sha1": "6520b3eaf148bf50b108572b9860a495a8cbf4f2",
+          "md5": "0915238fdd842ad12a47d054d18689db"
+        }
+      ]
+    }
+  ]
+}

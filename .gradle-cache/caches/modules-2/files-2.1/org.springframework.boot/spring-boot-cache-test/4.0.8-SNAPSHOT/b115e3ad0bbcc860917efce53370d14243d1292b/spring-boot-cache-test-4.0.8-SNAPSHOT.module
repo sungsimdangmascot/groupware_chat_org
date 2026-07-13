@@ -1,0 +1,132 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "org.springframework.boot",
+    "module": "spring-boot-cache-test",
+    "version": "4.0.8-SNAPSHOT",
+    "attributes": {
+      "org.gradle.status": "integration"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.5.0"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 17,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "org.springframework.boot",
+          "module": "spring-boot-test-autoconfigure",
+          "version": {
+            "requires": "4.0.8-SNAPSHOT"
+          }
+        },
+        {
+          "group": "org.springframework.boot",
+          "module": "spring-boot-cache",
+          "version": {
+            "requires": "4.0.8-SNAPSHOT"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "spring-boot-cache-test-4.0.8-SNAPSHOT.jar",
+          "url": "spring-boot-cache-test-4.0.8-SNAPSHOT.jar",
+          "size": 7202,
+          "sha512": "d75f51fe9e61ce53c345ad37d5335d75eb36e914d42476d119718549e0da61989960bc05b8b18c89cb4c14ce58c3db6a6fae2f8164b9b62b309daa47b53f2819",
+          "sha256": "556ee7e765b3b169ec123b5d88875ae169ce7f0df176afd721b40a008de0b3f8",
+          "sha1": "292a0ab67b23aec20e6306a0ef8d204d71d76634",
+          "md5": "e72e5aa0ddcaca25b150d673595da0f6"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 17,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "org.springframework.boot",
+          "module": "spring-boot-test-autoconfigure",
+          "version": {
+            "requires": "4.0.8-SNAPSHOT"
+          }
+        },
+        {
+          "group": "org.springframework.boot",
+          "module": "spring-boot-cache",
+          "version": {
+            "requires": "4.0.8-SNAPSHOT"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "spring-boot-cache-test-4.0.8-SNAPSHOT.jar",
+          "url": "spring-boot-cache-test-4.0.8-SNAPSHOT.jar",
+          "size": 7202,
+          "sha512": "d75f51fe9e61ce53c345ad37d5335d75eb36e914d42476d119718549e0da61989960bc05b8b18c89cb4c14ce58c3db6a6fae2f8164b9b62b309daa47b53f2819",
+          "sha256": "556ee7e765b3b169ec123b5d88875ae169ce7f0df176afd721b40a008de0b3f8",
+          "sha1": "292a0ab67b23aec20e6306a0ef8d204d71d76634",
+          "md5": "e72e5aa0ddcaca25b150d673595da0f6"
+        }
+      ]
+    },
+    {
+      "name": "javadocElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "javadoc",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "spring-boot-cache-test-4.0.8-SNAPSHOT-javadoc.jar",
+          "url": "spring-boot-cache-test-4.0.8-SNAPSHOT-javadoc.jar",
+          "size": 106739,
+          "sha512": "1db02f1e6e86839cbb42088a316dabba645d936bf2ff372e1adfc7509e832a6a3b297209519bd31232e2a757d53e28231d781348763bde6213ac093bc5cc2c21",
+          "sha256": "84150ad305d24357b794c1e570163ac84998c63776a206b66e386d9b2922c485",
+          "sha1": "525f34df5583bf5d578087a4c338bba25ec8033d",
+          "md5": "cfcb00d9649c4f620b448f88bdfb743f"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "spring-boot-cache-test-4.0.8-SNAPSHOT-sources.jar",
+          "url": "spring-boot-cache-test-4.0.8-SNAPSHOT-sources.jar",
+          "size": 7966,
+          "sha512": "f879a3924cc668e1c8203f6a5bc9d01c01ab5a012b9ab45eb45fbcc28610300ac5d5013cdc4c62a5db11d005ed47d09ed1229add52993b47e4623cc410ab348d",
+          "sha256": "0f0efc6abfd9938ac7425a9bbe7394393850f54be7456c95282eada5338efb1a",
+          "sha1": "4d1b57819a664cc331ec57b7668e360dead2fb60",
+          "md5": "bcf7a85d65f51052cfae6c510a830ac0"
+        }
+      ]
+    }
+  ]
+}

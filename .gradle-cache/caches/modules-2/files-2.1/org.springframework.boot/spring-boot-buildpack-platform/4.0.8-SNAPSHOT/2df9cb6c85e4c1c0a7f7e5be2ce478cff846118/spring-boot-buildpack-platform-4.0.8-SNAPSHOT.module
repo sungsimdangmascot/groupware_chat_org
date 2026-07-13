@@ -1,0 +1,144 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "org.springframework.boot",
+    "module": "spring-boot-buildpack-platform",
+    "version": "4.0.8-SNAPSHOT",
+    "attributes": {
+      "org.gradle.status": "integration"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.5.0"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 17,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "files": [
+        {
+          "name": "spring-boot-buildpack-platform-4.0.8-SNAPSHOT.jar",
+          "url": "spring-boot-buildpack-platform-4.0.8-SNAPSHOT.jar",
+          "size": 332294,
+          "sha512": "a585278340f66719b1feb2089c97d99a00da22bb744d3798ed641a69f7d2a5459dcf4aa9d78ebf13ae24ca191a44bba9d35c281957a9cebbbf48d99cdade7e43",
+          "sha256": "d830eafc5de01ec114dd23ebc672954a963e299cdbe69cd6b110708400718824",
+          "sha1": "420d01313ea3674c63ec6bbba9ba559d63512eb5",
+          "md5": "18d07b10be3f6614fb5f3c3c4a2d138b"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 17,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "net.java.dev.jna",
+          "module": "jna-platform",
+          "version": {
+            "requires": "5.17.0"
+          }
+        },
+        {
+          "group": "org.apache.commons",
+          "module": "commons-compress",
+          "version": {
+            "requires": "1.27.1"
+          }
+        },
+        {
+          "group": "org.apache.httpcomponents.client5",
+          "module": "httpclient5",
+          "version": {
+            "requires": "5.5.2"
+          }
+        },
+        {
+          "group": "org.springframework",
+          "module": "spring-core",
+          "version": {
+            "requires": "7.0.8"
+          }
+        },
+        {
+          "group": "org.tomlj",
+          "module": "tomlj",
+          "version": {
+            "requires": "1.0.0"
+          }
+        },
+        {
+          "group": "tools.jackson.core",
+          "module": "jackson-databind",
+          "version": {
+            "requires": "3.1.4"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "spring-boot-buildpack-platform-4.0.8-SNAPSHOT.jar",
+          "url": "spring-boot-buildpack-platform-4.0.8-SNAPSHOT.jar",
+          "size": 332294,
+          "sha512": "a585278340f66719b1feb2089c97d99a00da22bb744d3798ed641a69f7d2a5459dcf4aa9d78ebf13ae24ca191a44bba9d35c281957a9cebbbf48d99cdade7e43",
+          "sha256": "d830eafc5de01ec114dd23ebc672954a963e299cdbe69cd6b110708400718824",
+          "sha1": "420d01313ea3674c63ec6bbba9ba559d63512eb5",
+          "md5": "18d07b10be3f6614fb5f3c3c4a2d138b"
+        }
+      ]
+    },
+    {
+      "name": "javadocElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "javadoc",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "spring-boot-buildpack-platform-4.0.8-SNAPSHOT-javadoc.jar",
+          "url": "spring-boot-buildpack-platform-4.0.8-SNAPSHOT-javadoc.jar",
+          "size": 487238,
+          "sha512": "159d6afbf7db4e13d3975c8bcbc5bc060c36ddbbadc366f845f0fa47e0ed59077e66eb3c7c9fd8d117e775f5d8cd5c8788df1902fb0da3c16fd6687254c0d228",
+          "sha256": "8fa3c6e0b61b21bd80256b79196551f55d8fcb5ec086c3255f3bf4973f65da1d",
+          "sha1": "80a3bcf548148912b3c772e20011af6545c054c4",
+          "md5": "3127c472d64ec9004e6abf0d173e0ab2"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "spring-boot-buildpack-platform-4.0.8-SNAPSHOT-sources.jar",
+          "url": "spring-boot-buildpack-platform-4.0.8-SNAPSHOT-sources.jar",
+          "size": 194267,
+          "sha512": "50e4e387cb42728fa2edcd0817d9c2659f98e4ccf571f23ccecf68ba8536f8119d4bb2b688b151d87b4f78b147aceeaac490cd1883494e5793df83d7426b2df9",
+          "sha256": "02fb61f7bbbdf0609a6ca5adb05f87a6e70c9385f38c4020ee9ee8465df9a9d6",
+          "sha1": "289ec1e1578059c4e25a8eeec8b01c9b68341b56",
+          "md5": "cb16517ff4468682857b0ce8fc6b995f"
+        }
+      ]
+    }
+  ]
+}

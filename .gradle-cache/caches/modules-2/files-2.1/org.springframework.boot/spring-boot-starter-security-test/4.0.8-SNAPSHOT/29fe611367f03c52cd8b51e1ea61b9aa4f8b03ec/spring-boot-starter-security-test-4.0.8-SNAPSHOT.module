@@ -1,0 +1,146 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "org.springframework.boot",
+    "module": "spring-boot-starter-security-test",
+    "version": "4.0.8-SNAPSHOT",
+    "attributes": {
+      "org.gradle.status": "integration"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.5.0"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 17,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "org.springframework.boot",
+          "module": "spring-boot-starter-security",
+          "version": {
+            "requires": "4.0.8-SNAPSHOT"
+          }
+        },
+        {
+          "group": "org.springframework.boot",
+          "module": "spring-boot-starter-test",
+          "version": {
+            "requires": "4.0.8-SNAPSHOT"
+          }
+        },
+        {
+          "group": "org.springframework.boot",
+          "module": "spring-boot-security-test",
+          "version": {
+            "requires": "4.0.8-SNAPSHOT"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "spring-boot-starter-security-test-4.0.8-SNAPSHOT.jar",
+          "url": "spring-boot-starter-security-test-4.0.8-SNAPSHOT.jar",
+          "size": 4765,
+          "sha512": "ba88385a87acacb156a9c12e6d3b0e4c53161f55363db0b835e28810b80061f7b86cf3d89675cba1d04c8ed3db0910d8d0c08e5042347fca4193947b0149331c",
+          "sha256": "01190544f0ab06566c3ef254887336fcc43cce7e3f6d3207e8589efac7e5fd6d",
+          "sha1": "a349417ab0a8d32dcd340cdc80980bd3d862d2d0",
+          "md5": "0f75ba2e0908dd3b8b611d0968d31788"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 17,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "org.springframework.boot",
+          "module": "spring-boot-starter-security",
+          "version": {
+            "requires": "4.0.8-SNAPSHOT"
+          }
+        },
+        {
+          "group": "org.springframework.boot",
+          "module": "spring-boot-starter-test",
+          "version": {
+            "requires": "4.0.8-SNAPSHOT"
+          }
+        },
+        {
+          "group": "org.springframework.boot",
+          "module": "spring-boot-security-test",
+          "version": {
+            "requires": "4.0.8-SNAPSHOT"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "spring-boot-starter-security-test-4.0.8-SNAPSHOT.jar",
+          "url": "spring-boot-starter-security-test-4.0.8-SNAPSHOT.jar",
+          "size": 4765,
+          "sha512": "ba88385a87acacb156a9c12e6d3b0e4c53161f55363db0b835e28810b80061f7b86cf3d89675cba1d04c8ed3db0910d8d0c08e5042347fca4193947b0149331c",
+          "sha256": "01190544f0ab06566c3ef254887336fcc43cce7e3f6d3207e8589efac7e5fd6d",
+          "sha1": "a349417ab0a8d32dcd340cdc80980bd3d862d2d0",
+          "md5": "0f75ba2e0908dd3b8b611d0968d31788"
+        }
+      ]
+    },
+    {
+      "name": "javadocElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "javadoc",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "spring-boot-starter-security-test-4.0.8-SNAPSHOT-javadoc.jar",
+          "url": "spring-boot-starter-security-test-4.0.8-SNAPSHOT-javadoc.jar",
+          "size": 4765,
+          "sha512": "ba88385a87acacb156a9c12e6d3b0e4c53161f55363db0b835e28810b80061f7b86cf3d89675cba1d04c8ed3db0910d8d0c08e5042347fca4193947b0149331c",
+          "sha256": "01190544f0ab06566c3ef254887336fcc43cce7e3f6d3207e8589efac7e5fd6d",
+          "sha1": "a349417ab0a8d32dcd340cdc80980bd3d862d2d0",
+          "md5": "0f75ba2e0908dd3b8b611d0968d31788"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "spring-boot-starter-security-test-4.0.8-SNAPSHOT-sources.jar",
+          "url": "spring-boot-starter-security-test-4.0.8-SNAPSHOT-sources.jar",
+          "size": 4765,
+          "sha512": "ba88385a87acacb156a9c12e6d3b0e4c53161f55363db0b835e28810b80061f7b86cf3d89675cba1d04c8ed3db0910d8d0c08e5042347fca4193947b0149331c",
+          "sha256": "01190544f0ab06566c3ef254887336fcc43cce7e3f6d3207e8589efac7e5fd6d",
+          "sha1": "a349417ab0a8d32dcd340cdc80980bd3d862d2d0",
+          "md5": "0f75ba2e0908dd3b8b611d0968d31788"
+        }
+      ]
+    }
+  ]
+}

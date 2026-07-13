@@ -1,0 +1,132 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "org.springframework.boot",
+    "module": "spring-boot-cache",
+    "version": "4.0.8-SNAPSHOT",
+    "attributes": {
+      "org.gradle.status": "integration"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.5.0"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 17,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "org.springframework.boot",
+          "module": "spring-boot",
+          "version": {
+            "requires": "4.0.8-SNAPSHOT"
+          }
+        },
+        {
+          "group": "org.springframework",
+          "module": "spring-context-support",
+          "version": {
+            "requires": "7.0.8"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "spring-boot-cache-4.0.8-SNAPSHOT.jar",
+          "url": "spring-boot-cache-4.0.8-SNAPSHOT.jar",
+          "size": 84489,
+          "sha512": "cbc468cf74adf48141b57c296b9dee127a406ebc58da0966178b494a9f822474c3241a0094c1de9ae44a9d3553ae72526b749282365cef510d4480485cfe777c",
+          "sha256": "94f6b6705afd6096b6992f9e4257096ed26176c2d981b96644f2c1524e534dd4",
+          "sha1": "4f6b19061ec032ce5e1c2df040f0b0101bf5927e",
+          "md5": "73c2fe3d93326721e1aae0d9f8729444"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 17,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "org.springframework.boot",
+          "module": "spring-boot",
+          "version": {
+            "requires": "4.0.8-SNAPSHOT"
+          }
+        },
+        {
+          "group": "org.springframework",
+          "module": "spring-context-support",
+          "version": {
+            "requires": "7.0.8"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "spring-boot-cache-4.0.8-SNAPSHOT.jar",
+          "url": "spring-boot-cache-4.0.8-SNAPSHOT.jar",
+          "size": 84489,
+          "sha512": "cbc468cf74adf48141b57c296b9dee127a406ebc58da0966178b494a9f822474c3241a0094c1de9ae44a9d3553ae72526b749282365cef510d4480485cfe777c",
+          "sha256": "94f6b6705afd6096b6992f9e4257096ed26176c2d981b96644f2c1524e534dd4",
+          "sha1": "4f6b19061ec032ce5e1c2df040f0b0101bf5927e",
+          "md5": "73c2fe3d93326721e1aae0d9f8729444"
+        }
+      ]
+    },
+    {
+      "name": "javadocElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "javadoc",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "spring-boot-cache-4.0.8-SNAPSHOT-javadoc.jar",
+          "url": "spring-boot-cache-4.0.8-SNAPSHOT-javadoc.jar",
+          "size": 220688,
+          "sha512": "d59bc931f41655dea830375c176753ef2afdf904e390e965775588b6ced4812436fe31d7cd42f814b51495b00deef308c0c66ce0eb4e99ccb062610113a27eb1",
+          "sha256": "c7344761c3420c1e5ca6816b20aa509fbfe698b6a04354aaf6f60d36422a5935",
+          "sha1": "39597559e5c0d3d818dc84394925ccc70001fb0b",
+          "md5": "e8a0443041f1be3206abacf9f35ed1d3"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "spring-boot-cache-4.0.8-SNAPSHOT-sources.jar",
+          "url": "spring-boot-cache-4.0.8-SNAPSHOT-sources.jar",
+          "size": 54876,
+          "sha512": "1826913410edace26bd0b087c897a2d3df51195a07c51f710d7bae431d346085dec5cebba8a2fd3e917953f1ea07faaab7e3f51292cff2c840d841961521ab75",
+          "sha256": "71bb668039d83954da8697c6fdefd3eac03306bd42ef0a7441f814f42669bb83",
+          "sha1": "ae9763a2b8cdc0bee97664865f12ebc14aa0f0f6",
+          "md5": "8210d4dfd69919c5c9543e7cbc455923"
+        }
+      ]
+    }
+  ]
+}

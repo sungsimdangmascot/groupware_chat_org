@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>조직도 - 통합 사내 그룹웨어</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" th:href="@{/css/style.css}" href="/css/style.css">
+</head>
+<body>
+  <div class="app-wrapper" id="appWrapper">
+    <header class="header">
+      <div class="header-left">
+        <a th:href="@{/main}" href="/main" class="logo" style="text-decoration:none;">
+          <div class="logo-box"><i class="fa-solid fa-cubes"></i></div>
+          <span style="margin-left:0.5rem;">GROUPWARE</span>
+        </a>
+      </div>
+      <div class="header-right">
+        <a class="icon-btn" th:href="@{/chat}" href="/chat" title="실시간 채팅" style="text-decoration:none;">
+          <i class="fa-solid fa-comment-dots"></i>
+        </a>
+        <a class="user-dropdown" th:href="@{/main}" href="/main" style="text-decoration:none;">
+          <div class="user-avatar" id="orgHeaderAvatar">직</div>
+          <div class="user-details">
+            <span class="user-name-text" id="orgHeaderName">사용자</span>
+            <span class="user-role-text" id="orgHeaderRole">직원</span>
+          </div>
+        </a>
+        <form th:action="@{/logout}" method="post">
+          <button class="icon-btn" type="submit" title="로그아웃" style="color:var(--color-danger); border-color:rgba(248,113,113,0.2);">
+            <i class="fa-solid fa-right-from-bracket"></i>
+          </button>
+        </form>
+      </div>
+    </header>
+
+    <div class="main-body">
+      <aside class="sidebar">
+        <ul class="sidebar-menu">
+          <li class="sidebar-item"><a th:href="@{/main}" href="/main"><i class="fa-solid fa-chart-line"></i> 대시보드</a></li>
+
+          <li class="sidebar-group-label">업무</li>
+          <li class="sidebar-item sub"><a href="calendar.html"><i class="fa-solid fa-calendar-days"></i> 일정 캘린더</a></li>
+          <li class="sidebar-item sub"><a href="approval.html"><i class="fa-solid fa-signature"></i> 전자결재</a></li>
+          <li class="sidebar-item sub"><a href="notice.html"><i class="fa-solid fa-bullhorn"></i> 공지사항</a></li>
+          <li class="sidebar-item sub"><a href="archive.html"><i class="fa-solid fa-file-shield"></i> 자료실</a></li>
+
+          <li class="sidebar-group-label">조직 · 소통</li>
+          <li class="sidebar-item sub active"><a th:href="@{/org}" href="/org"><i class="fa-solid fa-sitemap"></i> 조직도</a></li>
+          <li class="sidebar-item sub"><a th:href="@{/chat}" href="/chat"><i class="fa-solid fa-comment-dots"></i> 실시간 채팅</a></li>
+
+          <li class="sidebar-group-label">근태관리</li>
+          <li class="sidebar-item sub"><a href="attendance.html"><i class="fa-solid fa-clock"></i> 출결 현황</a></li>
+
+          <li class="sidebar-item"><a href="mypage.html"><i class="fa-solid fa-user-gear"></i> 마이페이지</a></li>
+
+          <li class="sidebar-group-label" id="orgAdminGroup" style="display:none;">관리자</li>
+          <li class="sidebar-item sub" id="orgAdminMenu" style="display:none;"><a href="admin.html"><i class="fa-solid fa-gears"></i> 계정·인사정보 관리</a></li>
+          <li class="sidebar-item sub" id="orgAdminAttendanceMenu" style="display:none;"><a href="admin-attendance.html"><i class="fa-solid fa-user-clock"></i> 직원 출결 관리</a></li>
+        </ul>
+      </aside>
+
+      <!--
+        [조직도 서버 렌더링 영역]
+        MainController.org()가 departments, employees, selectedDeptId를 Model에 넣고 Thymeleaf가 표를 만든다.
+        따라서 부서 링크는 JavaScript 필터가 아니라 /org?deptId=... 서버 요청으로 실제 DB 결과를 다시 받는다.
+      -->
+      <main class="view-content">
+        <div class="org-container">
+          <!-- [왼쪽 부서 트리] th:each로 DEPARTMENT 테이블의 부서를 반복하고 선택 부서에 active 클래스를 붙인다. -->
+          <div class="org-tree">
+            <h3 style="font-size:1rem; margin-bottom:1rem;">사내 조직 현황</h3>
+            <ul style="list-style:none;">
+              <li>
+                <a class="org-node" th:classappend="${selectedDeptId == null} ? ' active'" th:href="@{/org}">
+                  <i class="fa-solid fa-building"></i> 전체보기
+                </a>
+              </li>
+              <li th:each="department : ${departments}" style="margin-left:0.75rem;">
+                <a class="org-node" th:classappend="${selectedDeptId == department.deptId} ? ' active'"
+                   th:href="@{/org(deptId=${department.deptId})}" th:text="${department.deptName}">부서</a>
+              </li>
+            </ul>
+          </div>
+
+          <!--
+            [오른쪽 재직자 표] ACTIVE 직원만 출력한다. 각 행의 data-employee-id는 org.js가 상세 모달 API를 호출할 때 사용한다.
+            상태 텍스트 "재직 중"은 SQL이 ACTIVE만 반환하는 조건과 연결되어 있다.
+          -->
+          <div class="org-members">
+            <h3 style="margin-bottom:1rem;" th:text="${selectedDeptName == null ? '임직원 목록 (전체)' : '임직원 목록 (' + selectedDeptName + ')'}">임직원 목록</h3>
+            <div class="table-container">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>사진</th>
+                    <th>이름</th>
+                    <th>부서</th>
+                    <th>직급</th>
+                    <th>상태</th>
+                  </tr>
+                </thead>
+                <tbody id="orgMemberTableBody" th:attr="data-current-employee-id=${currentEmployeeId}">
+                  <tr class="clickable" th:each="employee : ${employees}" th:attr="data-employee-id=${employee.employeeId}">
+                    <td>
+                      <div class="user-avatar" style="width:24px; height:24px; font-size:0.7rem;"
+                           th:text="${#strings.substring(employee.employeeName, 0, 1)}">직</div>
+                    </td>
+                    <td><strong th:text="${employee.employeeName}">이름</strong></td>
+                    <td th:text="${employee.deptName ?: '관리자'}">부서</td>
+                    <td><span class="badge badge-primary" th:text="${employee.positionName ?: employee.employeeRole}">직급</span></td>
+                    <td><span class="badge badge-success">재직 중</span></td>
+                  </tr>
+                  <tr th:if="${#lists.isEmpty(employees)}">
+                    <td colspan="5" style="text-align:center; padding:2rem; color:var(--text-muted);">표시할 재직 직원이 없습니다.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!--
+    [직원 상세 모달] 최초 HTML에는 빈 자리만 두고, 행 클릭 후 org.js가 /org/member/{id} JSON으로 연락처·이메일을 채운다.
+    채팅하기 링크에는 ?chatWith=직원ID를 붙여 채팅 페이지에서 개인방을 열도록 한다.
+  -->
+  <div class="modal-overlay" id="orgMemberModal" aria-hidden="true">
+    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="orgMemberModalTitle" style="max-width:550px;">
+      <div class="modal-header">
+        <h3 id="orgMemberModalTitle">임직원 정보</h3>
+        <button class="icon-btn" id="orgModalCloseButton" type="button" title="닫기"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <div style="text-align:center; margin-bottom:1.25rem;">
+          <div class="profile-avatar-large" style="width:90px; height:90px; font-size:2rem; margin:0 auto 0.8rem;" id="orgMemberAvatar"></div>
+          <div id="orgMemberDept" style="color:var(--text-secondary); font-size:0.9rem;"></div>
+        </div>
+        <div style="background-color:var(--bg-tertiary); padding:1rem; border:1px solid var(--border-color); border-radius:8px; font-size:0.9rem; line-height:2;">
+          <div>연락처: <strong id="orgMemberPhone">-</strong></div>
+          <div>이메일: <strong id="orgMemberEmail">-</strong></div>
+          <div>상태: <strong id="orgMemberStatus">-</strong></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <a class="btn btn-secondary" id="orgMemberChatButton" style="display:none;"><i class="fa-solid fa-comment-dots"></i> 채팅하기</a>
+        <button class="btn btn-secondary" id="orgModalCloseFooterButton" type="button">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 조직도 모달과 로그인 헤더 보조 처리. 목록 데이터 자체는 위 Thymeleaf 렌더링이 담당한다. -->
+  <script th:src="@{/js/org.js}" src="/js/org.js"></script>
+</body>
+</html>

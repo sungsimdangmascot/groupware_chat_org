@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>공지사항 - 통합 사내 그룹웨어</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" th:href="@{/css/style.css}" href="/css/style.css">
+</head>
+<body>
+  <div class="app-wrapper" id="appWrapper">
+    <header class="header">
+      <div class="header-left">
+        <a th:href="@{/main}" href="/main" class="logo" style="text-decoration:none;">
+          <div class="logo-box"><i class="fa-solid fa-cubes"></i></div>
+          <span style="margin-left:0.5rem;">GROUPWARE</span>
+        </a>
+      </div>
+      <div class="header-right">
+        <a class="icon-btn" th:href="@{/chat}" href="/chat" title="실시간 채팅" style="text-decoration:none;"><i class="fa-solid fa-comment-dots"></i></a>
+        <a class="user-dropdown" th:href="@{/main}" href="/main" style="text-decoration:none;">
+          <div class="user-avatar" id="noticeHeaderAvatar">직</div>
+          <div class="user-details">
+            <span class="user-name-text" id="noticeHeaderName">사용자</span>
+            <span class="user-role-text" id="noticeHeaderRole">직원</span>
+          </div>
+        </a>
+        <form th:action="@{/logout}" method="post"><button class="icon-btn" type="submit" title="로그아웃" style="color:var(--color-danger); border-color:rgba(248,113,113,0.2);"><i class="fa-solid fa-right-from-bracket"></i></button></form>
+      </div>
+    </header>
+
+    <div class="main-body">
+      <aside class="sidebar">
+        <ul class="sidebar-menu">
+          <li class="sidebar-item"><a th:href="@{/main}" href="/main"><i class="fa-solid fa-chart-line"></i> 대시보드</a></li>
+          <li class="sidebar-group-label">업무</li>
+          <li class="sidebar-item sub"><a href="calendar.html"><i class="fa-solid fa-calendar-days"></i> 일정 캘린더</a></li>
+          <li class="sidebar-item sub"><a href="approval.html"><i class="fa-solid fa-signature"></i> 전자결재</a></li>
+          <li class="sidebar-item sub active"><a th:href="@{/notice}" href="/notice"><i class="fa-solid fa-bullhorn"></i> 공지사항</a></li>
+          <li class="sidebar-item sub"><a href="archive.html"><i class="fa-solid fa-file-shield"></i> 자료실</a></li>
+          <li class="sidebar-group-label">조직 · 소통</li>
+          <li class="sidebar-item sub"><a th:href="@{/org}" href="/org"><i class="fa-solid fa-sitemap"></i> 조직도</a></li>
+          <li class="sidebar-item sub"><a th:href="@{/chat}" href="/chat"><i class="fa-solid fa-comment-dots"></i> 실시간 채팅</a></li>
+          <li class="sidebar-group-label">근태관리</li>
+          <li class="sidebar-item sub"><a href="attendance.html"><i class="fa-solid fa-clock"></i> 출결 현황</a></li>
+          <li class="sidebar-item"><a href="mypage.html"><i class="fa-solid fa-user-gear"></i> 마이페이지</a></li>
+          <li class="sidebar-group-label" id="noticeAdminGroup" style="display:none;">관리자</li>
+          <li class="sidebar-item sub" id="noticeAdminMenu" style="display:none;"><a href="admin.html"><i class="fa-solid fa-gears"></i> 계정·인사정보 관리</a></li>
+          <li class="sidebar-item sub" id="noticeAdminAttendanceMenu" style="display:none;"><a href="admin-attendance.html"><i class="fa-solid fa-user-clock"></i> 직원 출결 관리</a></li>
+        </ul>
+      </aside>
+
+      <!--
+        [공지 목록 화면]
+        tbody는 비워 두고 notice.js가 /api/notices 응답으로 행을 만든다.
+        공지 작성 버튼은 처음 숨겨 두며, 로그인 사용자가 ADMIN일 때만 JavaScript가 노출한다.
+      -->
+      <main class="view-content">
+        <div class="card">
+          <div class="card-header">
+            <h2>공지사항 목록</h2>
+            <div style="display:flex; gap:0.5rem;">
+              <input type="search" class="form-control" id="noticeSearch" placeholder="제목, 본문 검색..." style="width:220px; font-size:0.85rem;">
+              <button class="btn btn-primary" id="btnCreateNotice" type="button" style="display:none;"><i class="fa-solid fa-pen"></i> 공지 작성</button>
+            </div>
+          </div>
+          <div class="table-container">
+            <table class="table">
+              <thead><tr><th style="width:80px;">번호</th><th>제목</th><th style="width:150px;">작성자</th><th style="width:120px;">등록일</th><th style="width:100px;">조회수</th></tr></thead>
+              <tbody id="noticeTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!--
+    [공지 상세/관리 모달]
+    상세 모달은 조회수 증가 API의 결과를 보여 준다. 수정·삭제 버튼도 관리자에게만 JavaScript로 표시된다.
+    작성 모달 폼은 submit 이벤트로 POST 또는 PUT JSON 요청을 보낸다.
+  -->
+  <div class="modal-overlay" id="noticeModalOverlay" aria-hidden="true">
+    <section class="modal-content" id="noticeDetailModal" style="display:none; max-width:560px;" role="dialog" aria-modal="true" aria-labelledby="mNoticeTitle">
+      <div class="modal-header"><h3 id="mNoticeTitle">공지 제목</h3><button class="icon-btn" id="noticeDetailClose" type="button" title="닫기"><i class="fa-solid fa-xmark"></i></button></div>
+      <div class="modal-body">
+        <div style="font-size:0.8rem; color:var(--text-muted); display:flex; justify-content:space-between; margin-bottom:1rem;"><span>등록자: <strong id="mNoticeWriter" style="color:var(--text-secondary);"></strong></span><span>등록일: <strong id="mNoticeDate" style="color:var(--text-secondary);"></strong></span></div>
+        <div id="mNoticeContent" style="font-size:0.95rem; white-space:pre-wrap; color:var(--text-secondary); line-height:1.7;"></div>
+      </div>
+      <div class="modal-footer"><button class="btn btn-danger" id="mNoticeDeleteBtn" type="button" style="display:none; margin-right:auto;">삭제</button><button class="btn btn-secondary" id="mNoticeEditBtn" type="button" style="display:none;">수정</button><button class="btn btn-secondary" id="noticeDetailFooterClose" type="button">닫기</button></div>
+    </section>
+
+    <section class="modal-content" id="noticeWriteModal" style="display:none; max-width:560px;" role="dialog" aria-modal="true" aria-labelledby="noticeWriteModalTitle">
+      <div class="modal-header"><h3 id="noticeWriteModalTitle">공지사항 신규 등록</h3><button class="icon-btn" id="noticeWriteClose" type="button" title="닫기"><i class="fa-solid fa-xmark"></i></button></div>
+      <form id="noticeWriteForm">
+        <div class="modal-body">
+          <div class="form-group"><label class="form-label" for="nWriteTitle">공지 제목</label><input type="text" id="nWriteTitle" class="form-control" maxlength="200" required placeholder="제목을 입력하세요"></div>
+          <div class="form-group"><label class="form-label" for="nWriteContent">공지 본문 내용</label><textarea id="nWriteContent" class="form-control" required placeholder="공지 본문 내용을 입력하세요" style="min-height:150px;"></textarea></div>
+          <label class="remember-me"><input type="checkbox" id="nWritePin"> 중요 공지 (목록 최상단 고정 및 PIN 아이콘 표시)</label>
+        </div>
+        <div class="modal-footer"><button type="button" class="btn btn-secondary" id="noticeWriteCancel">취소</button><button type="submit" class="btn btn-primary" id="nWriteSubmitBtn">등록하기</button></div>
+      </form>
+    </section>
+  </div>
+
+  <!-- AJAX 성공/실패 알림이 삽입되는 위치와 공지 기능 스크립트다. -->
+  <div id="toast-container" class="toast-container"></div>
+  <script th:src="@{/js/notice.js}" src="/js/notice.js"></script>
+</body>
+</html>

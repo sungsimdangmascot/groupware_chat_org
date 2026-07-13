@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+    PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.groupware.mapper.ChatMapper">
+
+    <!--
+      [방 목록]
+      CHAT_ROOM_MEMBER에서 현재 사용자가 참여한 방만 고른다.
+      마지막 메시지와 LAST_READ_MESSAGE_ID를 비교해, 상대가 보낸 아직 안 읽은 메시지 수를 UNREAD_COUNT로 계산한다.
+    -->
+    <select id="findRoomsByEmployeeId" resultType="com.groupware.dto.ChatRoomDTO">
+        SELECT r.ROOM_ID,
+               r.ROOM_TYPE,
+               r.ROOM_NAME,
+               DATE_FORMAT(r.CREATED_AT, '%Y-%m-%d %H:%i:%s') AS CREATED_AT,
+               last_message.MESSAGE_TYPE AS LAST_MESSAGE_TYPE,
+               last_message.CONTENT AS LAST_MESSAGE,
+               DATE_FORMAT(last_message.SENT_AT, '%Y-%m-%d %H:%i:%s') AS LAST_SENT_AT,
+               (
+                   SELECT COUNT(*)
+                   FROM CHAT_MESSAGE unread_message
+                   WHERE unread_message.ROOM_ID = r.ROOM_ID
+                     AND unread_message.SENDER_ID IS NOT NULL
+                     AND unread_message.SENDER_ID != #{employeeId}
+                     AND unread_message.MESSAGE_ID > COALESCE(my_member.LAST_READ_MESSAGE_ID, 0)
+               ) AS UNREAD_COUNT
+        FROM CHAT_ROOM r
+        INNER JOIN CHAT_ROOM_MEMBER my_member
+            ON my_member.ROOM_ID = r.ROOM_ID
+           AND my_member.EMPLOYEE_ID = #{employeeId}
+        LEFT JOIN CHAT_MESSAGE last_message
+            ON last_message.MESSAGE_ID = (
+                SELECT message_id
+                FROM CHAT_MESSAGE
+                WHERE ROOM_ID = r.ROOM_ID
+                ORDER BY MESSAGE_ID DESC
+                LIMIT 1
+            )
+        ORDER BY COALESCE(last_message.SENT_AT, r.CREATED_AT) DESC, r.ROOM_ID DESC
+    </select>
+
+    <!-- [방 상세] 참여자 정보는 findRoomMembers에서 별도로 조회해 Service가 DTO에 채운다. -->
+    <select id="findRoomById" resultType="com.groupware.dto.ChatRoomDTO">
+        SELECT ROOM_ID,
+               ROOM_TYPE,
+               ROOM_NAME,
+               DATE_FORMAT(CREATED_AT, '%Y-%m-%d %H:%i:%s') AS CREATED_AT
+        FROM CHAT_ROOM
+        WHERE ROOM_ID = #{roomId}
+    </select>
+
+    <!-- [방 참여자] 개인방 상대 이름, 그룹방 인원 수, 초대 제한을 만들기 위한 목록이다. -->
+    <select id="findRoomMembers" resultType="com.groupware.dto.EmployeeDTO">
+        SELECT e.EMPLOYEE_ID,
+               e.EMPLOYEE_NO,
+               e.EMPLOYEE_NAME,
+               e.EMPLOYEE_ROLE,
+               e.EMPLOYEE_PHONE,
+               e.EMPLOYEE_EMAIL,
+               e.PROFILE_IMG,
+               e.EMPLOYEE_STATUS,
+               d.DEPT_NAME,
+               p.POSITION_NAME
+        FROM CHAT_ROOM_MEMBER member
+        INNER JOIN EMPLOYEE e ON e.EMPLOYEE_ID = member.EMPLOYEE_ID
+        LEFT JOIN DEPARTMENT d ON d.DEPT_ID = e.DEPT_ID
+        LEFT JOIN `POSITION` p ON p.POSITION_ID = e.POSITION_ID
+        WHERE member.ROOM_ID = #{roomId}
+        ORDER BY e.EMPLOYEE_ID
+    </select>
+
+    <!--
+      [메시지와 읽음 상태]
+      일반/시스템/파일 메시지를 한 번에 읽고, 파일이면 CHAT_ATTACHMENT 정보를 LEFT JOIN한다.
+      각 메시지의 UNREAD_MEMBER_COUNT는 보낸 사람을 제외한 참여자 중 LAST_READ_MESSAGE_ID가 메시지 번호보다 작은 사람 수다.
+    -->
+    <select id="findMessagesByRoomId" resultType="com.groupware.dto.ChatMessageDTO">
+        SELECT message.MESSAGE_ID,
+               message.ROOM_ID,
+               message.SENDER_ID,
+               message.MESSAGE_TYPE,
+               message.CONTENT,
+               DATE_FORMAT(message.SENT_AT, '%Y-%m-%d %H:%i:%s') AS SENT_AT,
+               sender.EMPLOYEE_NAME AS SENDER_NAME,
+               position.POSITION_NAME AS SENDER_POSITION_NAME,
+               attachment.ATTACH_ID,
+               attachment.FILE_NAME,
+               attachment.FILE_PATH,
+               attachment.FILE_SIZE,
+               CASE
+                   WHEN message.SENDER_ID IS NULL THEN 0
+                   ELSE (
+                       SELECT COUNT(*)
+                       FROM CHAT_ROOM_MEMBER reader
+                       WHERE reader.ROOM_ID = message.ROOM_ID
+                         AND reader.EMPLOYEE_ID != message.SENDER_ID
+                         AND COALESCE(reader.LAST_READ_MESSAGE_ID, 0) &lt; message.MESSAGE_ID
+                   )
+               END AS UNREAD_MEMBER_COUNT
+        FROM CHAT_MESSAGE message
+        LEFT JOIN EMPLOYEE sender ON sender.EMPLOYEE_ID = message.SENDER_ID
+        LEFT JOIN `POSITION` position ON position.POSITION_ID = sender.POSITION_ID
+        LEFT JOIN CHAT_ATTACHMENT attachment ON attachment.MESSAGE_ID = message.MESSAGE_ID
+        WHERE message.ROOM_ID = #{roomId}
+        ORDER BY message.MESSAGE_ID
+    </select>
+
+    <!-- [대화 상대 선택] ACTIVE 직원만 부서·직급과 함께 조회한다. -->
+    <select id="findActiveEmployees" resultType="com.groupware.dto.EmployeeDTO">
+        SELECT e.EMPLOYEE_ID,
+               e.EMPLOYEE_NO,
+               e.EMPLOYEE_NAME,
+               e.EMPLOYEE_ROLE,
+               e.EMPLOYEE_PHONE,
+               e.EMPLOYEE_EMAIL,
+               e.PROFILE_IMG,
+               e.EMPLOYEE_STATUS,
+               d.DEPT_NAME,
+               p.POSITION_NAME
+        FROM EMPLOYEE e
+        LEFT JOIN DEPARTMENT d ON d.DEPT_ID = e.DEPT_ID
+        LEFT JOIN `POSITION` p ON p.POSITION_ID = e.POSITION_ID
+        WHERE e.EMPLOYEE_STATUS = 'ACTIVE'
+        ORDER BY p.POSITION_RANK, e.EMPLOYEE_NAME
+    </select>
+
+    <!-- [개인방 재사용] 두 사람만 들어 있는 기존 DM이 있으면 새 방을 만들지 않고 그 번호를 반환한다. -->
+    <select id="findDirectRoomId" resultType="int">
+        SELECT room.ROOM_ID
+        FROM CHAT_ROOM room
+        INNER JOIN CHAT_ROOM_MEMBER mine
+            ON mine.ROOM_ID = room.ROOM_ID
+           AND mine.EMPLOYEE_ID = #{employeeId}
+        INNER JOIN CHAT_ROOM_MEMBER target
+            ON target.ROOM_ID = room.ROOM_ID
+           AND target.EMPLOYEE_ID = #{targetEmployeeId}
+        WHERE room.ROOM_TYPE = 'DM'
+          AND (SELECT COUNT(*) FROM CHAT_ROOM_MEMBER WHERE ROOM_ID = room.ROOM_ID) = 2
+        LIMIT 1
+    </select>
+
+    <!-- [공통 권한 검사] 방 상세, 메시지, 파일, 읽음 처리 전에 참여 여부를 확인한다. -->
+    <select id="isRoomMember" resultType="int">
+        SELECT COUNT(*)
+        FROM CHAT_ROOM_MEMBER
+        WHERE ROOM_ID = #{roomId}
+          AND EMPLOYEE_ID = #{employeeId}
+    </select>
+
+    <!-- [방 생성] 생성된 ROOM_ID를 ChatRoomDTO에 받아 다음 참여자 INSERT의 FK로 사용한다. -->
+    <insert id="insertRoom" parameterType="com.groupware.dto.ChatRoomDTO" useGeneratedKeys="true" keyProperty="roomId" keyColumn="ROOM_ID">
+        INSERT INTO CHAT_ROOM (ROOM_TYPE, ROOM_NAME)
+        VALUES (#{roomType}, #{roomName})
+    </insert>
+
+    <!-- [참여자 추가] 한 방의 각 직원마다 CHAT_ROOM_MEMBER 행 하나를 만든다. -->
+    <insert id="insertRoomMember" parameterType="com.groupware.dto.ChatRoomMemberDTO" useGeneratedKeys="true" keyProperty="memberRowId" keyColumn="MEMBER_ROW_ID">
+        INSERT INTO CHAT_ROOM_MEMBER (ROOM_ID, EMPLOYEE_ID)
+        VALUES (#{roomId}, #{employeeId})
+    </insert>
+
+    <!-- [메시지 저장] TEXT/FILE/SYSTEM 모두 CHAT_MESSAGE에 저장하고 유형으로 화면 표현을 구분한다. -->
+    <insert id="insertMessage" parameterType="com.groupware.dto.ChatMessageDTO" useGeneratedKeys="true" keyProperty="messageId" keyColumn="MESSAGE_ID">
+        INSERT INTO CHAT_MESSAGE (ROOM_ID, SENDER_ID, MESSAGE_TYPE, CONTENT)
+        VALUES (#{roomId}, #{senderId}, #{messageType}, #{content})
+    </insert>
+
+    <!-- [파일 메타데이터] 실제 파일은 서버 폴더에, 이름·경로·크기는 이 테이블에 저장한다. -->
+    <insert id="insertAttachment" parameterType="com.groupware.dto.ChatAttachmentDTO" useGeneratedKeys="true" keyProperty="attachId" keyColumn="ATTACH_ID">
+        INSERT INTO CHAT_ATTACHMENT (MESSAGE_ID, FILE_NAME, FILE_PATH, FILE_SIZE)
+        VALUES (#{messageId}, #{fileName}, #{filePath}, #{fileSize})
+    </insert>
+
+    <!-- [읽음 위치] 현재 방에서 가장 최근 메시지 번호를 찾아 LAST_READ_MESSAGE_ID에 기록한다. -->
+    <select id="findLatestMessageId" resultType="int">
+        SELECT MAX(MESSAGE_ID)
+        FROM CHAT_MESSAGE
+        WHERE ROOM_ID = #{roomId}
+    </select>
+
+    <!-- [읽음 저장] 사용자별 마지막 읽은 위치만 갱신하므로 개인방/그룹방 모두 같은 방식으로 동작한다. -->
+    <update id="updateLastReadMessageId">
+        UPDATE CHAT_ROOM_MEMBER
+        SET LAST_READ_MESSAGE_ID = #{messageId}
+        WHERE ROOM_ID = #{roomId}
+          AND EMPLOYEE_ID = #{employeeId}
+    </update>
+
+    <!-- [그룹방 이름 변경] Service가 GROUP 여부를 먼저 검증한 뒤 이 SQL을 실행한다. -->
+    <update id="updateRoomName">
+        UPDATE CHAT_ROOM
+        SET ROOM_NAME = #{roomName}
+        WHERE ROOM_ID = #{roomId}
+    </update>
+
+    <!-- [파일 다운로드] 첨부파일이 어느 방의 메시지인지 함께 조회해 Service에서 참여 권한을 검사한다. -->
+    <select id="findAttachmentById" resultType="com.groupware.dto.ChatAttachmentDTO">
+        SELECT attachment.ATTACH_ID,
+               attachment.MESSAGE_ID,
+               message.ROOM_ID,
+               attachment.FILE_NAME,
+               attachment.FILE_PATH,
+               attachment.FILE_SIZE
+        FROM CHAT_ATTACHMENT attachment
+        INNER JOIN CHAT_MESSAGE message ON message.MESSAGE_ID = attachment.MESSAGE_ID
+        WHERE attachment.ATTACH_ID = #{attachId}
+    </select>
+</mapper>

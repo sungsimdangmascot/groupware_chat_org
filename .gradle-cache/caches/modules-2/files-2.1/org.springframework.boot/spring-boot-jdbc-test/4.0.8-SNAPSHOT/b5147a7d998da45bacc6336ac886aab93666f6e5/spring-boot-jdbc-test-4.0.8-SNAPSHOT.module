@@ -1,0 +1,132 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "org.springframework.boot",
+    "module": "spring-boot-jdbc-test",
+    "version": "4.0.8-SNAPSHOT",
+    "attributes": {
+      "org.gradle.status": "integration"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.5.0"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 17,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "org.springframework.boot",
+          "module": "spring-boot-test-autoconfigure",
+          "version": {
+            "requires": "4.0.8-SNAPSHOT"
+          }
+        },
+        {
+          "group": "org.springframework.boot",
+          "module": "spring-boot-jdbc",
+          "version": {
+            "requires": "4.0.8-SNAPSHOT"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "spring-boot-jdbc-test-4.0.8-SNAPSHOT.jar",
+          "url": "spring-boot-jdbc-test-4.0.8-SNAPSHOT.jar",
+          "size": 21172,
+          "sha512": "c4c11ed7b6f96b429d20ab5f873e3a6da0c7b6e537aa0a09796aca1aaa04e84cb864363ce20079df9d473571ed1978feea306a814b7a58cac29db6d889fcb2f3",
+          "sha256": "8d381a9d2d589945dff21a2c9449200c2f12dfd5c1e6f475f8d0f1b25458a158",
+          "sha1": "7268a17b581c2c49a81465f5727d6faa26688c24",
+          "md5": "f8aabe537f84a00ef6bfe868f584243e"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 17,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "org.springframework.boot",
+          "module": "spring-boot-test-autoconfigure",
+          "version": {
+            "requires": "4.0.8-SNAPSHOT"
+          }
+        },
+        {
+          "group": "org.springframework.boot",
+          "module": "spring-boot-jdbc",
+          "version": {
+            "requires": "4.0.8-SNAPSHOT"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "spring-boot-jdbc-test-4.0.8-SNAPSHOT.jar",
+          "url": "spring-boot-jdbc-test-4.0.8-SNAPSHOT.jar",
+          "size": 21172,
+          "sha512": "c4c11ed7b6f96b429d20ab5f873e3a6da0c7b6e537aa0a09796aca1aaa04e84cb864363ce20079df9d473571ed1978feea306a814b7a58cac29db6d889fcb2f3",
+          "sha256": "8d381a9d2d589945dff21a2c9449200c2f12dfd5c1e6f475f8d0f1b25458a158",
+          "sha1": "7268a17b581c2c49a81465f5727d6faa26688c24",
+          "md5": "f8aabe537f84a00ef6bfe868f584243e"
+        }
+      ]
+    },
+    {
+      "name": "javadocElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "javadoc",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "spring-boot-jdbc-test-4.0.8-SNAPSHOT-javadoc.jar",
+          "url": "spring-boot-jdbc-test-4.0.8-SNAPSHOT-javadoc.jar",
+          "size": 121616,
+          "sha512": "c4112e91102e7364f69c2ebe7470596704d258220bc3bb74169952677476814dee918ca653026bd91ab797f1536f2696e123352569bbe61efeaadd968c744b91",
+          "sha256": "d747948ad72cb30512e22f6e2684cf9f46cfa3610fbf6c8c9c519c68d4dcafcc",
+          "sha1": "a70ffc281a55e234290715f3e8fa99d580420e64",
+          "md5": "2199baa21a6a236775791958a2e76818"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "spring-boot-jdbc-test-4.0.8-SNAPSHOT-sources.jar",
+          "url": "spring-boot-jdbc-test-4.0.8-SNAPSHOT-sources.jar",
+          "size": 17215,
+          "sha512": "c67c5f48a9a5ed1d17fe6f5456c0ae278ffd6bc8ef47c2c015a1511f053880f98963ad2db10f39ce9eb1c446783370931b74408b84c6688176cd793014cf65c6",
+          "sha256": "153b300f6a3f701da4405a072ed37ebc16c97b7aa2f053cafbf5cb6158983b05",
+          "sha1": "db4637e3925d0c60303cc3698a923d86661c3af1",
+          "md5": "439984823fdc7973c5e4f849b4133f59"
+        }
+      ]
+    }
+  ]
+}

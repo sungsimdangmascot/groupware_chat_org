@@ -1,0 +1,132 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "org.springframework.boot",
+    "module": "spring-boot-starter-jackson-test",
+    "version": "4.0.8-SNAPSHOT",
+    "attributes": {
+      "org.gradle.status": "integration"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.5.0"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 17,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "org.springframework.boot",
+          "module": "spring-boot-starter-jackson",
+          "version": {
+            "requires": "4.0.8-SNAPSHOT"
+          }
+        },
+        {
+          "group": "org.springframework.boot",
+          "module": "spring-boot-starter-test",
+          "version": {
+            "requires": "4.0.8-SNAPSHOT"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "spring-boot-starter-jackson-test-4.0.8-SNAPSHOT.jar",
+          "url": "spring-boot-starter-jackson-test-4.0.8-SNAPSHOT.jar",
+          "size": 4763,
+          "sha512": "46f8810710ccfd1f22799b2ae306a4b6bc4b35b603f03ded0177ad6e83ea2b2718b31cfd67c32fe0b7f75fa0fb174e385e0f84f558593413b15f1ee577af1cc2",
+          "sha256": "dbf54e32ca3c3cd71b90d9f0644a84d3a03641449ac70f1c7673fbc6033c94da",
+          "sha1": "a7e8ca2b4debb76ab04e5dca84096f3f856d0c65",
+          "md5": "ca8fce3f4ec7ff10c14d29e8c203ca67"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 17,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "org.springframework.boot",
+          "module": "spring-boot-starter-jackson",
+          "version": {
+            "requires": "4.0.8-SNAPSHOT"
+          }
+        },
+        {
+          "group": "org.springframework.boot",
+          "module": "spring-boot-starter-test",
+          "version": {
+            "requires": "4.0.8-SNAPSHOT"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "spring-boot-starter-jackson-test-4.0.8-SNAPSHOT.jar",
+          "url": "spring-boot-starter-jackson-test-4.0.8-SNAPSHOT.jar",
+          "size": 4763,
+          "sha512": "46f8810710ccfd1f22799b2ae306a4b6bc4b35b603f03ded0177ad6e83ea2b2718b31cfd67c32fe0b7f75fa0fb174e385e0f84f558593413b15f1ee577af1cc2",
+          "sha256": "dbf54e32ca3c3cd71b90d9f0644a84d3a03641449ac70f1c7673fbc6033c94da",
+          "sha1": "a7e8ca2b4debb76ab04e5dca84096f3f856d0c65",
+          "md5": "ca8fce3f4ec7ff10c14d29e8c203ca67"
+        }
+      ]
+    },
+    {
+      "name": "javadocElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "javadoc",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "spring-boot-starter-jackson-test-4.0.8-SNAPSHOT-javadoc.jar",
+          "url": "spring-boot-starter-jackson-test-4.0.8-SNAPSHOT-javadoc.jar",
+          "size": 4763,
+          "sha512": "46f8810710ccfd1f22799b2ae306a4b6bc4b35b603f03ded0177ad6e83ea2b2718b31cfd67c32fe0b7f75fa0fb174e385e0f84f558593413b15f1ee577af1cc2",
+          "sha256": "dbf54e32ca3c3cd71b90d9f0644a84d3a03641449ac70f1c7673fbc6033c94da",
+          "sha1": "a7e8ca2b4debb76ab04e5dca84096f3f856d0c65",
+          "md5": "ca8fce3f4ec7ff10c14d29e8c203ca67"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "spring-boot-starter-jackson-test-4.0.8-SNAPSHOT-sources.jar",
+          "url": "spring-boot-starter-jackson-test-4.0.8-SNAPSHOT-sources.jar",
+          "size": 4763,
+          "sha512": "46f8810710ccfd1f22799b2ae306a4b6bc4b35b603f03ded0177ad6e83ea2b2718b31cfd67c32fe0b7f75fa0fb174e385e0f84f558593413b15f1ee577af1cc2",
+          "sha256": "dbf54e32ca3c3cd71b90d9f0644a84d3a03641449ac70f1c7673fbc6033c94da",
+          "sha1": "a7e8ca2b4debb76ab04e5dca84096f3f856d0c65",
+          "md5": "ca8fce3f4ec7ff10c14d29e8c203ca67"
+        }
+      ]
+    }
+  ]
+}

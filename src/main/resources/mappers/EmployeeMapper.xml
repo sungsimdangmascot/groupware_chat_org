@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+    PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+    
+<mapper namespace="com.groupware.mapper.EmployeeMapper">
+	
+    <!--
+      [로그인 인증]
+      Security의 CustomUserDetailsService가 사번(EMPLOYEE_NO)으로 이 직원을 찾는다.
+      EMPLOYEE_PWD는 JSON 응답에서는 @JsonIgnore로 감추지만, 로그인 비교에는 필요하다.
+    -->
+	<select id="findByEmployeeNo" resultType="com.groupware.dto.EmployeeDTO">
+        SELECT *
+        FROM EMPLOYEE
+        WHERE EMPLOYEE_NO = #{employeeNo}
+    </select>
+
+    <!-- [조직도 부서 트리] 부서 선택 링크를 만들기 위한 목록이다. -->
+    <select id="findDepartments" resultType="com.groupware.dto.DepartmentDTO">
+        SELECT DEPT_ID, DEPT_NAME
+        FROM DEPARTMENT
+        ORDER BY DEPT_NAME
+    </select>
+
+    <!--
+      [조직도 직원 표]
+      정지/퇴사 계정은 조직도와 채팅 대상에 표시하지 않기 위해 ACTIVE만 조회한다.
+      deptId가 전달될 때만 동적 WHERE 조건을 추가한다.
+    -->
+    <select id="findActiveEmployeesByDepartment" resultType="com.groupware.dto.EmployeeDTO">
+        SELECT e.EMPLOYEE_ID,
+               e.EMPLOYEE_NO,
+               e.EMPLOYEE_NAME,
+               e.EMPLOYEE_ROLE,
+               e.EMPLOYEE_PHONE,
+               e.EMPLOYEE_EMAIL,
+               e.PROFILE_IMG,
+               e.EMPLOYEE_STATUS,
+               d.DEPT_NAME,
+               p.POSITION_NAME
+        FROM EMPLOYEE e
+        LEFT JOIN DEPARTMENT d ON d.DEPT_ID = e.DEPT_ID
+        LEFT JOIN `POSITION` p ON p.POSITION_ID = e.POSITION_ID
+        WHERE e.EMPLOYEE_STATUS = 'ACTIVE'
+        <if test="deptId != null">
+            AND e.DEPT_ID = #{deptId}
+        </if>
+        ORDER BY CASE WHEN e.EMPLOYEE_ROLE = 'ADMIN' THEN 0 ELSE 1 END,
+                 p.POSITION_RANK,
+                 e.EMPLOYEE_NAME
+    </select>
+
+    <!-- [직원 상세 모달] 클릭한 직원의 연락처·이메일·부서·직급을 조회한다. -->
+    <select id="findActiveEmployeeById" resultType="com.groupware.dto.EmployeeDTO">
+        SELECT e.EMPLOYEE_ID,
+               e.EMPLOYEE_NO,
+               e.EMPLOYEE_NAME,
+               e.EMPLOYEE_ROLE,
+               e.EMPLOYEE_PHONE,
+               e.EMPLOYEE_EMAIL,
+               e.PROFILE_IMG,
+               e.EMPLOYEE_STATUS,
+               d.DEPT_NAME,
+               p.POSITION_NAME
+        FROM EMPLOYEE e
+        LEFT JOIN DEPARTMENT d ON d.DEPT_ID = e.DEPT_ID
+        LEFT JOIN `POSITION` p ON p.POSITION_ID = e.POSITION_ID
+        WHERE e.EMPLOYEE_ID = #{employeeId}
+          AND e.EMPLOYEE_STATUS = 'ACTIVE'
+    </select>
+
+</mapper>

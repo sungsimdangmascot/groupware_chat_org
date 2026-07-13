@@ -1,0 +1,160 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "org.springframework.security",
+    "module": "spring-security-test",
+    "version": "7.0.6",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.14.5"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 17,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "org.springframework.security",
+          "module": "spring-security-core",
+          "version": {
+            "requires": "7.0.6"
+          }
+        },
+        {
+          "group": "org.springframework.security",
+          "module": "spring-security-web",
+          "version": {
+            "requires": "7.0.6"
+          }
+        },
+        {
+          "group": "org.springframework",
+          "module": "spring-core",
+          "version": {
+            "requires": "7.0.8"
+          }
+        },
+        {
+          "group": "org.springframework",
+          "module": "spring-test",
+          "version": {
+            "requires": "7.0.8"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "spring-security-test-7.0.6.jar",
+          "url": "spring-security-test-7.0.6.jar",
+          "size": 142965,
+          "sha512": "48a040b7c06a1d728bd4c3671a508d33b310fb3ab10c8c84c32ee7fccb45077bc6b4d4557635ad7c8f9f8d2aac0cda5085839a09bca0f8a581597f02fa85e0b1",
+          "sha256": "4b65c38c7fcf372793cdf6e57651be1332ec241fff9481b15ed8f3ea2207382c",
+          "sha1": "2540d18f0277de454a2ba05463dd9c7f78ec5db1",
+          "md5": "d3fe9ee1204bb66608f4bc260e934b98"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 17,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "org.springframework.security",
+          "module": "spring-security-core",
+          "version": {
+            "requires": "7.0.6"
+          }
+        },
+        {
+          "group": "org.springframework.security",
+          "module": "spring-security-web",
+          "version": {
+            "requires": "7.0.6"
+          }
+        },
+        {
+          "group": "org.springframework",
+          "module": "spring-core",
+          "version": {
+            "requires": "7.0.8"
+          }
+        },
+        {
+          "group": "org.springframework",
+          "module": "spring-test",
+          "version": {
+            "requires": "7.0.8"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "spring-security-test-7.0.6.jar",
+          "url": "spring-security-test-7.0.6.jar",
+          "size": 142965,
+          "sha512": "48a040b7c06a1d728bd4c3671a508d33b310fb3ab10c8c84c32ee7fccb45077bc6b4d4557635ad7c8f9f8d2aac0cda5085839a09bca0f8a581597f02fa85e0b1",
+          "sha256": "4b65c38c7fcf372793cdf6e57651be1332ec241fff9481b15ed8f3ea2207382c",
+          "sha1": "2540d18f0277de454a2ba05463dd9c7f78ec5db1",
+          "md5": "d3fe9ee1204bb66608f4bc260e934b98"
+        }
+      ]
+    },
+    {
+      "name": "javadocElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "javadoc",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "spring-security-test-7.0.6-javadoc.jar",
+          "url": "spring-security-test-7.0.6-javadoc.jar",
+          "size": 238747,
+          "sha512": "186c4374479b8fd7bdf35a20c8aa511ca003e4e01b0dd33aeef72476e50ffd22ed2c3ea364a81041318e3f5d17669260501b9e619d243b1ccd494e9668b167db",
+          "sha256": "e8408ff3de75735d5e6d2a9d43033e9dc31e836e7bd6a53c58d297393683222e",
+          "sha1": "b29d93fee00d57d237b8fd658103066f4be6a087",
+          "md5": "f7b28c580aab6341d86bf3f7375e68aa"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "spring-security-test-7.0.6-sources.jar",
+          "url": "spring-security-test-7.0.6-sources.jar",
+          "size": 67898,
+          "sha512": "001ed4479dc3d8f40c2db2a2e6e2e04ed298495ac62d916006e13f71a3028a90afbc43df51f0c7757db5cce7cd3e8f01bd5f19a38114cd19a997b86adf178895",
+          "sha256": "61886c39c6853ebafa91718c1bc44ebaad6f834dcb8d0524e509135033c9498c",
+          "sha1": "102252e431c48fda2906dab8dddd05b629817eda",
+          "md5": "8035ccf06767810ea9ce634d480670e2"
+        }
+      ]
+    }
+  ]
+}

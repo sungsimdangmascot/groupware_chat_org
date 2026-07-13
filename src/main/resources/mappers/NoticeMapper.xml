@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+    PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.groupware.mapper.NoticeMapper">
+
+    <!--
+      [공지 목록과 검색]
+      keyword가 있을 때만 제목/본문 LIKE 조건을 붙인다.
+      고정 공지(IS_PINNED)를 먼저, 그 다음 최신 작성일과 번호 순으로 정렬한다.
+      작성자 이름은 EMPLOYEE 조인으로 함께 가져와 화면에서 별도 조회하지 않는다.
+    -->
+    <select id="findNotices" resultType="com.groupware.dto.NoticeDTO">
+        SELECT n.NOTICE_ID,
+               n.WRITER_ID,
+               e.EMPLOYEE_NAME AS WRITER_NAME,
+               n.NOTICE_TITLE,
+               n.NOTICE_CONTENT,
+               n.IS_PINNED AS PINNED,
+               n.VIEW_COUNT,
+               DATE_FORMAT(n.CREATED_AT, '%Y-%m-%d %H:%i:%s') AS CREATED_AT,
+               DATE_FORMAT(n.UPDATED_AT, '%Y-%m-%d %H:%i:%s') AS UPDATED_AT
+        FROM NOTICE n
+        INNER JOIN EMPLOYEE e ON e.EMPLOYEE_ID = n.WRITER_ID
+        <where>
+            <if test="keyword != null">
+                (n.NOTICE_TITLE LIKE CONCAT('%', #{keyword}, '%')
+                 OR n.NOTICE_CONTENT LIKE CONCAT('%', #{keyword}, '%'))
+            </if>
+        </where>
+        ORDER BY n.IS_PINNED DESC, n.CREATED_AT DESC, n.NOTICE_ID DESC
+    </select>
+
+    <!-- [상세 조회] 목록과 같은 DTO 모양을 반환해 모달이 작성자·본문·등록일을 바로 표시한다. -->
+    <select id="findNoticeById" resultType="com.groupware.dto.NoticeDTO">
+        SELECT n.NOTICE_ID,
+               n.WRITER_ID,
+               e.EMPLOYEE_NAME AS WRITER_NAME,
+               n.NOTICE_TITLE,
+               n.NOTICE_CONTENT,
+               n.IS_PINNED AS PINNED,
+               n.VIEW_COUNT,
+               DATE_FORMAT(n.CREATED_AT, '%Y-%m-%d %H:%i:%s') AS CREATED_AT,
+               DATE_FORMAT(n.UPDATED_AT, '%Y-%m-%d %H:%i:%s') AS UPDATED_AT
+        FROM NOTICE n
+        INNER JOIN EMPLOYEE e ON e.EMPLOYEE_ID = n.WRITER_ID
+        WHERE n.NOTICE_ID = #{noticeId}
+    </select>
+
+    <!-- [조회수] UPDATE ... + 1 형태로 DB에서 원자적으로 증가시킨다. -->
+    <update id="increaseViewCount">
+        UPDATE NOTICE
+        SET VIEW_COUNT = VIEW_COUNT + 1
+        WHERE NOTICE_ID = #{noticeId}
+    </update>
+
+    <!-- [등록] 로그인 사용자 ID는 Service가 writerId에 넣고, 생성된 PK는 noticeId에 되돌린다. -->
+    <insert id="insertNotice" parameterType="com.groupware.dto.NoticeDTO" useGeneratedKeys="true" keyProperty="noticeId" keyColumn="NOTICE_ID">
+        INSERT INTO NOTICE (WRITER_ID, NOTICE_TITLE, NOTICE_CONTENT, IS_PINNED)
+        VALUES (#{writerId}, #{noticeTitle}, #{noticeContent}, #{pinned})
+    </insert>
+
+    <!-- [수정] 수정 가능 필드만 바꾸고 UPDATED_AT은 DB 현재 시각으로 갱신한다. -->
+    <update id="updateNotice" parameterType="com.groupware.dto.NoticeDTO">
+        UPDATE NOTICE
+        SET NOTICE_TITLE = #{noticeTitle},
+            NOTICE_CONTENT = #{noticeContent},
+            IS_PINNED = #{pinned},
+            UPDATED_AT = NOW()
+        WHERE NOTICE_ID = #{noticeId}
+    </update>
+
+    <!-- [삭제] 대상 번호 하나만 삭제한다. 관리자/존재 검사는 이 SQL 실행 전에 Service에서 끝난다. -->
+    <delete id="deleteNotice">
+        DELETE FROM NOTICE
+        WHERE NOTICE_ID = #{noticeId}
+    </delete>
+</mapper>

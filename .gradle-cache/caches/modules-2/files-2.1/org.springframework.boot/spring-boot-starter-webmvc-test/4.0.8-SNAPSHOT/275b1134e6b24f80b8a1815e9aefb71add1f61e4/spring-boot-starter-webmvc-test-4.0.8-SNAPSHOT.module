@@ -1,0 +1,174 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "org.springframework.boot",
+    "module": "spring-boot-starter-webmvc-test",
+    "version": "4.0.8-SNAPSHOT",
+    "attributes": {
+      "org.gradle.status": "integration"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.5.0"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 17,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "org.springframework.boot",
+          "module": "spring-boot-starter-jackson-test",
+          "version": {
+            "requires": "4.0.8-SNAPSHOT"
+          }
+        },
+        {
+          "group": "org.springframework.boot",
+          "module": "spring-boot-starter-test",
+          "version": {
+            "requires": "4.0.8-SNAPSHOT"
+          }
+        },
+        {
+          "group": "org.springframework.boot",
+          "module": "spring-boot-starter-webmvc",
+          "version": {
+            "requires": "4.0.8-SNAPSHOT"
+          }
+        },
+        {
+          "group": "org.springframework.boot",
+          "module": "spring-boot-webmvc-test",
+          "version": {
+            "requires": "4.0.8-SNAPSHOT"
+          }
+        },
+        {
+          "group": "org.springframework.boot",
+          "module": "spring-boot-resttestclient",
+          "version": {
+            "requires": "4.0.8-SNAPSHOT"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "spring-boot-starter-webmvc-test-4.0.8-SNAPSHOT.jar",
+          "url": "spring-boot-starter-webmvc-test-4.0.8-SNAPSHOT.jar",
+          "size": 4773,
+          "sha512": "0f46ce65dfcfe7a3918a1ded54e657103ce6abde57ae195825a231e2cc6633bce38e56418bdee927d514ceb7bbb57c729da2ba0f7309433b890eaa276d5388e7",
+          "sha256": "04f141a29709eea36e16a6b4dba44355cdadf26231059c6372a7fe5933fef92b",
+          "sha1": "4fe76c43b35b3c131d0e148161d3d441b1b47e4b",
+          "md5": "b66b040519f6a1eabc49983f7e701a2e"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 17,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "org.springframework.boot",
+          "module": "spring-boot-starter-jackson-test",
+          "version": {
+            "requires": "4.0.8-SNAPSHOT"
+          }
+        },
+        {
+          "group": "org.springframework.boot",
+          "module": "spring-boot-starter-test",
+          "version": {
+            "requires": "4.0.8-SNAPSHOT"
+          }
+        },
+        {
+          "group": "org.springframework.boot",
+          "module": "spring-boot-starter-webmvc",
+          "version": {
+            "requires": "4.0.8-SNAPSHOT"
+          }
+        },
+        {
+          "group": "org.springframework.boot",
+          "module": "spring-boot-webmvc-test",
+          "version": {
+            "requires": "4.0.8-SNAPSHOT"
+          }
+        },
+        {
+          "group": "org.springframework.boot",
+          "module": "spring-boot-resttestclient",
+          "version": {
+            "requires": "4.0.8-SNAPSHOT"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "spring-boot-starter-webmvc-test-4.0.8-SNAPSHOT.jar",
+          "url": "spring-boot-starter-webmvc-test-4.0.8-SNAPSHOT.jar",
+          "size": 4773,
+          "sha512": "0f46ce65dfcfe7a3918a1ded54e657103ce6abde57ae195825a231e2cc6633bce38e56418bdee927d514ceb7bbb57c729da2ba0f7309433b890eaa276d5388e7",
+          "sha256": "04f141a29709eea36e16a6b4dba44355cdadf26231059c6372a7fe5933fef92b",
+          "sha1": "4fe76c43b35b3c131d0e148161d3d441b1b47e4b",
+          "md5": "b66b040519f6a1eabc49983f7e701a2e"
+        }
+      ]
+    },
+    {
+      "name": "javadocElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "javadoc",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "spring-boot-starter-webmvc-test-4.0.8-SNAPSHOT-javadoc.jar",
+          "url": "spring-boot-starter-webmvc-test-4.0.8-SNAPSHOT-javadoc.jar",
+          "size": 4773,
+          "sha512": "0f46ce65dfcfe7a3918a1ded54e657103ce6abde57ae195825a231e2cc6633bce38e56418bdee927d514ceb7bbb57c729da2ba0f7309433b890eaa276d5388e7",
+          "sha256": "04f141a29709eea36e16a6b4dba44355cdadf26231059c6372a7fe5933fef92b",
+          "sha1": "4fe76c43b35b3c131d0e148161d3d441b1b47e4b",
+          "md5": "b66b040519f6a1eabc49983f7e701a2e"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "spring-boot-starter-webmvc-test-4.0.8-SNAPSHOT-sources.jar",
+          "url": "spring-boot-starter-webmvc-test-4.0.8-SNAPSHOT-sources.jar",
+          "size": 4773,
+          "sha512": "0f46ce65dfcfe7a3918a1ded54e657103ce6abde57ae195825a231e2cc6633bce38e56418bdee927d514ceb7bbb57c729da2ba0f7309433b890eaa276d5388e7",
+          "sha256": "04f141a29709eea36e16a6b4dba44355cdadf26231059c6372a7fe5933fef92b",
+          "sha1": "4fe76c43b35b3c131d0e148161d3d441b1b47e4b",
+          "md5": "b66b040519f6a1eabc49983f7e701a2e"
+        }
+      ]
+    }
+  ]
+}
